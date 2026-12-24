@@ -50,10 +50,10 @@ def test_classification_model(
     chks, tags = zip(*chk_tag_gen(wfs, seeds, chunker=chunker(chunker_chk_size)))
 
     featurizer = featurizer().fit(chks, tags)
-    fvs = featurizer(chks)
+    fvs = featurizer.transform(chks)
 
     model = model().fit(fvs, tags)
-    scores = model(fvs)
+    scores = model.predict(fvs)
 
     chk_annots = frame_annots_to_chk_annots(annots, chunker_chk_size)
     classification_wf = np.hstack(wfs)

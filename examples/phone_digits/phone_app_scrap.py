@@ -149,7 +149,7 @@ if train == "No":
         model = upload_model(model_pkl)
         featurizer = upload_model(featurizer_pkl)
         try:
-            thresh = upload_model(featurizer_pkl)
+            thresh = upload_model(mot_pkl)
         except EOFError:
             thresh = 0.0037
         st.session_state.TestController = PhoneDigitsTestController(
