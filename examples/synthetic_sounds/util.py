@@ -3,7 +3,7 @@ from slang.chunkers import mk_chunker
 from sklearn.metrics import accuracy_score, recall_score, precision_score, f1_score
 
 import numpy as np
-from hum import mk_sine_wf
+from loopyng.gen.sine_mix import mk_sine_wf
 from collections.abc import Iterable
 
 DFLT_CHUNKER = mk_chunker
@@ -59,10 +59,10 @@ def outlier_performance(
         + sum([chunk not in click_chunks for chunk in normal_chunks])
     ) / len(outlier_scores)
     recall = sum([chunk in click_chunks for chunk in outlier_chunks]) / len(
-        outlier_chunks
+        click_chunks
     )
     precision = sum([chunk in click_chunks for chunk in outlier_chunks]) / len(
-        click_chunks
+        outlier_chunks
     )
     f1 = 2 * (recall * precision) / (recall + precision)
     return accuracy, recall, precision, f1

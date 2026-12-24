@@ -84,7 +84,7 @@ def test_outlier_model(
     chks = [tup for tup in chk_gen(outlier_wf, chunker)]
 
     featurizer = featurizer().fit(chks)
-    fvs = featurizer(chks)
+    fvs = featurizer.transform(chks)
 
     model = model().fit(fvs)
     outlier_scores = model.predict(fvs)
