@@ -87,7 +87,8 @@ def test_outlier_model(
     fvs = featurizer.transform(chks)
 
     model = model().fit(fvs)
-    outlier_scores = model.predict(fvs)
+    # predict gives -1 for outliers: make it 1, as outlier_performance expects
+    outlier_scores = -model.predict(fvs)
 
     click_chunks = frames_to_chunks(frames_range, chk_size)
     return outlier_scores, click_chunks, outlier_wf

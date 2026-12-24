@@ -41,10 +41,19 @@ def test_outlier_model_gives_a_score_to_each_chunk(monkeypatch):
         return base_wf, util.times_to_frames_range(times_for_clicks, 4410, sample_rate)
 
     monkeypatch.setattr(problems, "build_click_wf", build_click_wf)
-    wf = np.random.RandomState(0).randint(-3000, 3000, 2048 * 40)
-    scores, click_chunks, _ = problems.test_outlier_model(wf, times_for_clicks=[1])
-    assert len(scores) == 40 and set(scores) <= {-1, 1}
+    class LoudIsOutlier:
+        fit = lambda self, fvs: self
+        predict = lambda self, fvs: np.where(np.abs(fvs).max(axis=1) > 2e5, -1, 1)
+
+    wf = np.random.RandomState(0).randint(-30, 30, 2048 * 40)
+    wf[2048 * 21 : 2048 * 23] *= 1000
+    scores, click_chunks, _ = problems.test_outlier_model(
+        wf, times_for_clicks=[1], model=LoudIsOutlier
+    )
     assert click_chunks == [(21, 23)]
+    assert util.outlier_performance(scores, click_chunks) == (1, 1, 1, 1)
+    scores, _, _ = problems.test_outlier_model(wf, times_for_clicks=[1])
+    assert len(scores) == 40 and set(scores) == {-1, 1}
 
 
 class SessionState(dict):
